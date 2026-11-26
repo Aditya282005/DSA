@@ -1,0 +1,34 @@
+import java.util.*;
+class Main {
+    public static int countpairs(int[] array,int n,int k){
+        int count=0;
+        HashMap<Integer,Integer> map=new HashMap<>();
+        map.put(0,1);
+        int p=0;
+        for(int i=0;i<n;i++){
+            p+=array[i];
+            int rem=p-k;
+            if(map.containsKey(rem)){
+                count+=map.get(rem);
+            } if(map.containsKey(p)){
+               int f=map.get(p);
+                   map.put(p,f+1);
+                   }
+            else{
+                map.put(p,1);
+                    }
+        }
+        System.out.print("your pairs");
+        return count;
+    }
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int[] array=new int[n];
+        for(int i=0;i<n;i++){
+            array[i]=sc.nextInt();
+        }
+        int k=sc.nextInt();
+        System.out.print(countpairs(array,n,k));
+    }
+}
